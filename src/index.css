@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    background-color: #000000;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Orbiting silver light beam around the input field */
+@keyframes lunyx-orbit-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.lunyx-input-orbit {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5px;
+  border-radius: 1.125rem;
+  background-color: rgba(39, 39, 42, 0.7);
+}
+
+.lunyx-input-orbit::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 180%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 255deg,
+    rgba(161, 161, 170, 0.25) 295deg,
+    rgba(244, 244, 245, 0.95) 335deg,
+    rgba(255, 255, 255, 1) 348deg,
+    rgba(212, 212, 216, 0.35) 358deg,
+    transparent 360deg
+  );
+  animation: lunyx-orbit-spin 4.2s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lunyx-input-orbit:focus-within::before {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    rgba(161, 161, 170, 0.35) 280deg,
+    rgba(255, 255, 255, 1) 335deg,
+    rgba(228, 228, 231, 0.5) 356deg,
+    transparent 360deg
+  );
+  animation-duration: 2.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lunyx-input-orbit::before {
+    animation: none;
+    background: rgba(161, 161, 170, 0.35);
+  }
+}
+
+/* Metallic silver scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(226, 232, 240, 0.4);
+}

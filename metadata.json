@@ -1,0 +1,6 @@
+{
+  "name": "Lunyx 2.0 - IA 100% Offline",
+  "description": "IA 100% offline para smartphone e web com suporte a modelos locais no navegador (WebGPU) e conexão com servidor Ollama.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
